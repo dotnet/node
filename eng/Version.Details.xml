@@ -17,37 +17,37 @@
       <Uri>https://github.com/dotnet/cpython</Uri>
       <Sha>9789eb203a0028f43e37835ba9616452b9ca8b10</Sha>
     </Dependency>
-    <Dependency Name="runtime.linux-arm64.Microsoft.NETCore.Runtime.Mono.LLVM.Sdk" Version="23.1.0-alpha.1.26566.1">
+    <Dependency Name="runtime.linux-arm64.Microsoft.NETCore.Runtime.Mono.LLVM.Sdk" Version="23.1.0-alpha.1.26577.1">
       <Uri>https://github.com/dotnet/llvm-project</Uri>
-      <Sha>7de62a913d7e7d624a03af82dcf3ef993c6496f6</Sha>
+      <Sha>89d9e80549e2c8e662ec49667ae8db94e37530cc</Sha>
     </Dependency>
-    <Dependency Name="runtime.linux-arm64.Microsoft.NETCore.Runtime.Mono.LLVM.Tools" Version="23.1.0-alpha.1.26566.1">
+    <Dependency Name="runtime.linux-arm64.Microsoft.NETCore.Runtime.Mono.LLVM.Tools" Version="23.1.0-alpha.1.26577.1">
       <Uri>https://github.com/dotnet/llvm-project</Uri>
-      <Sha>7de62a913d7e7d624a03af82dcf3ef993c6496f6</Sha>
+      <Sha>89d9e80549e2c8e662ec49667ae8db94e37530cc</Sha>
     </Dependency>
-    <Dependency Name="runtime.linux-musl-arm64.Microsoft.NETCore.Runtime.Mono.LLVM.Sdk" Version="23.1.0-alpha.1.26566.1">
+    <Dependency Name="runtime.linux-musl-arm64.Microsoft.NETCore.Runtime.Mono.LLVM.Sdk" Version="23.1.0-alpha.1.26577.1">
       <Uri>https://github.com/dotnet/llvm-project</Uri>
-      <Sha>7de62a913d7e7d624a03af82dcf3ef993c6496f6</Sha>
+      <Sha>89d9e80549e2c8e662ec49667ae8db94e37530cc</Sha>
     </Dependency>
-    <Dependency Name="runtime.linux-musl-arm64.Microsoft.NETCore.Runtime.Mono.LLVM.Tools" Version="23.1.0-alpha.1.26566.1">
+    <Dependency Name="runtime.linux-musl-arm64.Microsoft.NETCore.Runtime.Mono.LLVM.Tools" Version="23.1.0-alpha.1.26577.1">
       <Uri>https://github.com/dotnet/llvm-project</Uri>
-      <Sha>7de62a913d7e7d624a03af82dcf3ef993c6496f6</Sha>
+      <Sha>89d9e80549e2c8e662ec49667ae8db94e37530cc</Sha>
     </Dependency>
-    <Dependency Name="runtime.linux-x64.Microsoft.NETCore.Runtime.Mono.LLVM.Sdk" Version="23.1.0-alpha.1.26566.1">
+    <Dependency Name="runtime.linux-x64.Microsoft.NETCore.Runtime.Mono.LLVM.Sdk" Version="23.1.0-alpha.1.26577.1">
       <Uri>https://github.com/dotnet/llvm-project</Uri>
-      <Sha>7de62a913d7e7d624a03af82dcf3ef993c6496f6</Sha>
+      <Sha>89d9e80549e2c8e662ec49667ae8db94e37530cc</Sha>
     </Dependency>
-    <Dependency Name="runtime.linux-x64.Microsoft.NETCore.Runtime.Mono.LLVM.Tools" Version="23.1.0-alpha.1.26566.1">
+    <Dependency Name="runtime.linux-x64.Microsoft.NETCore.Runtime.Mono.LLVM.Tools" Version="23.1.0-alpha.1.26577.1">
       <Uri>https://github.com/dotnet/llvm-project</Uri>
-      <Sha>7de62a913d7e7d624a03af82dcf3ef993c6496f6</Sha>
+      <Sha>89d9e80549e2c8e662ec49667ae8db94e37530cc</Sha>
     </Dependency>
-    <Dependency Name="runtime.linux-musl-x64.Microsoft.NETCore.Runtime.Mono.LLVM.Sdk" Version="23.1.0-alpha.1.26566.1">
+    <Dependency Name="runtime.linux-musl-x64.Microsoft.NETCore.Runtime.Mono.LLVM.Sdk" Version="23.1.0-alpha.1.26577.1">
       <Uri>https://github.com/dotnet/llvm-project</Uri>
-      <Sha>7de62a913d7e7d624a03af82dcf3ef993c6496f6</Sha>
+      <Sha>89d9e80549e2c8e662ec49667ae8db94e37530cc</Sha>
     </Dependency>
-    <Dependency Name="runtime.linux-musl-x64.Microsoft.NETCore.Runtime.Mono.LLVM.Tools" Version="23.1.0-alpha.1.26566.1">
+    <Dependency Name="runtime.linux-musl-x64.Microsoft.NETCore.Runtime.Mono.LLVM.Tools" Version="23.1.0-alpha.1.26577.1">
       <Uri>https://github.com/dotnet/llvm-project</Uri>
-      <Sha>7de62a913d7e7d624a03af82dcf3ef993c6496f6</Sha>
+      <Sha>89d9e80549e2c8e662ec49667ae8db94e37530cc</Sha>
     </Dependency>
   </ProductDependencies>
   <ToolsetDependencies>
