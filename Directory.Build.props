@@ -41,10 +41,6 @@
     <BuildOSRid Condition="'$(__BuildOS)' == '' And '$([MSBuild]::IsOSPlatform(Linux))' == 'true'">linux</BuildOSRid>
     <BuildOSRid Condition="'$(__BuildOS)' == '' And '$([MSBuild]::IsOSPlatform(OSX))' == 'true'">osx</BuildOSRid>
 
-    <!-- TODO: converge on one property for BuildOS and __BuildOS (and similar), and remove these extra lines. -->
-    <__BuildOS>$(BuildOS)</__BuildOS>
-    <__BuildArch>$(BuildArch)</__BuildArch>
-
     <Configuration Condition="'$(Configuration)' == ''">$(BuildType)</Configuration>
     <Platform Condition="'$(Platform)' == ''">$(BuildArch)</Platform>
 
@@ -58,8 +54,6 @@
     <ProjectDir>$(__ProjectDir)</ProjectDir>
     <RootRepoDir>$(ProjectDir)</RootRepoDir>
     <ProjectDir Condition="'$(__ProjectDir)'==''">$(MSBuildThisFileDirectory)</ProjectDir>
-
-    <BaseIntermediateOutputPath>$(RootRepoDir)artifacts\obj\$(PlatformConfigPathPart)\</BaseIntermediateOutputPath>
 
     <SourceDir>$(__SourceDir)\</SourceDir>
     <SourceDir Condition="'$(__SourceDir)'==''">$(ProjectDir)src\</SourceDir>
@@ -75,7 +69,7 @@
   </PropertyGroup>
 
   <PropertyGroup>
-    <PythonDir>$(BaseIntermediateOutputPath)cpython\</PythonDir>
+    <PythonDir>$(RootBinDir)obj\$(PlatformConfigPathPart)\cpython\</PythonDir>
     <NodeBuildDir>$(RootRepoDir)artifacts\obj\node\$(Configuration)\</NodeBuildDir>
     <NodeInstallDir>$(BinDir)\node\</NodeInstallDir>
   </PropertyGroup>

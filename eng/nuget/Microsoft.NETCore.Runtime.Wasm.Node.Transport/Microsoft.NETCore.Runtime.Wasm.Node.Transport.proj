@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.Build.NoTargets">
+
+  <PropertyGroup>
+    <TargetFramework>$(BundledNETCoreAppTargetFramework)</TargetFramework>
+    <IsPackable>true</IsPackable>
+    <BeforePack>$(BeforePack);AddPackageContent</BeforePack>
+    <PackageRID Condition="'$(OutputRID)' != ''">$(OutputRID)</PackageRID>
+    <PackageRID Condition="'$(PackageRID)' == ''">$(BuildOSRid)-$(TargetArchitecture)</PackageRID>
+    <PackageId>runtime.$(PackageRID).$(MSBuildProjectName)</PackageId>
+    <PackageDescription>Node.js runtime, as used by EMSDK to compile WASM applications</PackageDescription>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <!-- Don't exclude files and folders starting with a '.', i.e. tools/<rid>/.emsdk_version. -->
+    <NoDefaultExcludes>true</NoDefaultExcludes>
+    <!-- The npm/npx *.ps1 launcher scripts aren't NuGet install scripts, and npm's node_modules contain long file paths. -->
+    <NoWarn>$(NoWarn);NU5111;NU5123</NoWarn>
+    <!-- Produce a symbols package with the native symbol files, which are excluded from the main package. -->
+    <IncludeSymbols>true</IncludeSymbols>
+    <!-- Needed so NuGet includes the debug symbol files. -->
+    <IncludeBuildOutput>true</IncludeBuildOutput>
+    <AllowedOutputExtensionsInSymbolsPackageBuildOutputFolder>$(AllowedOutputExtensionsInSymbolsPackageBuildOutputFolder);.dbg;.dwarf</AllowedOutputExtensionsInSymbolsPackageBuildOutputFolder>
+    <TargetsForTfmSpecificDebugSymbolsInPackage>$(TargetsForTfmSpecificDebugSymbolsInPackage);AddPackageSymbols</TargetsForTfmSpecificDebugSymbolsInPackage>
+    <NodeSymbolFiles>$(NodeInstallDir)**\*.pdb;$(NodeInstallDir)**\*.dbg;$(NodeInstallDir)**\*.dwarf</NodeSymbolFiles>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <IsShippingPackage>false</IsShippingPackage>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="$(RepoRoot)LICENSE" Pack="true" PackagePath="/" />
+  </ItemGroup>
+
+  <Target Name="AddPackageContent">
+    <ItemGroup>
+      <!-- Pack appends the %(RecursiveDir) of wildcard items to their PackagePath. -->
+      <Content Include="$(NodeInstallDir)**"
+               Exclude="$(NodeSymbolFiles)"
+               PackagePath="tools/$(PackageRID)/" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="AddPackageSymbols">
+    <ItemGroup>
+      <_NodeSymbolFile Include="$(NodeSymbolFiles)" />
+      <!-- Pack prefixes the TargetPath with lib/<tfm>/, unless it is rooted. -->
+      <TfmSpecificDebugSymbolsFile Include="@(_NodeSymbolFile)"
+                                   TargetPath="/tools/$(PackageRID)/%(_NodeSymbolFile.RecursiveDir)%(_NodeSymbolFile.Filename)%(_NodeSymbolFile.Extension)"
+                                   TargetFramework="$(TargetFramework)" />
+    </ItemGroup>
+  </Target>
+
+</Project>
