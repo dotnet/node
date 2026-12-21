@@ -26,6 +26,7 @@ stages:
     parameters:
       enablePublishBuildArtifacts: true
       enablePublishBuildAssets: true
+      publishingVersion: 4
       jobs:
 
       ############ LINUX BUILD ############
@@ -58,10 +59,18 @@ stages:
           displayName: 'Clean up working directory'
 
         - bash: |
-            ./build.sh --ci --restore --build --pack $(archflag) --configuration $(_BuildConfig) $(_InternalBuildArgs) /p:ClangBinDir=/usr/local/bin/  /p:RestoreUsingNuGetTargets=false
+            ./build.sh --ci --restore --build --pack --publish $(archflag) --configuration $(_BuildConfig) $(_InternalBuildArgs) /p:ClangBinDir=/usr/local/bin/ /p:AssetManifestOS=$(assetManifestOS) /p:PlatformName=$(assetManifestPlatform)
           displayName: 'Build and package'
           env:
             ROOTFS_DIR: $(rootfsDir)
+
+        - template: /eng/common/templates/steps/publish-pipeline-artifacts.yml
+          parameters:
+            args:
+              displayName: Publish staged artifacts
+              targetPath: '$(Build.ArtifactStagingDirectory)/artifacts'
+              artifactName: '$(assetManifestOS)_$(assetManifestPlatform)_Artifacts'
+              continueOnError: true
 
       ############ LINUX MUSL BUILD ############
       - job: Build_Linux_musl
@@ -93,10 +102,18 @@ stages:
           displayName: 'Clean up working directory'
 
         - bash: |
-            ./build.sh --ci --restore --build --pack $(archflag) --configuration $(_BuildConfig) $(_InternalBuildArgs) /p:ClangBinDir=/usr/local/bin/  /p:RestoreUsingNuGetTargets=false /p:OutputRid=linux-musl-$(assetManifestPlatform)
+            ./build.sh --ci --restore --build --pack --publish $(archflag) --configuration $(_BuildConfig) $(_InternalBuildArgs) /p:ClangBinDir=/usr/local/bin/ /p:OutputRid=linux-musl-$(assetManifestPlatform) /p:AssetManifestOS=$(assetManifestOS) /p:PlatformName=$(assetManifestPlatform)
           displayName: 'Build and package'
           env:
             ROOTFS_DIR: $(rootfsDir)
+
+        - template: /eng/common/templates/steps/publish-pipeline-artifacts.yml
+          parameters:
+            args:
+              displayName: Publish staged artifacts
+              targetPath: '$(Build.ArtifactStagingDirectory)/artifacts'
+              artifactName: '$(assetManifestOS)_$(assetManifestPlatform)_Artifacts'
+              continueOnError: true
 
       ############ MACOS BUILD ############
       - job: Build_macOS
@@ -121,8 +138,16 @@ stages:
           displayName: 'Clean up working directory'
 
         - bash: |
-            ./build.sh --ci --restore --build --pack $(archflag) --configuration $(_BuildConfig) $(_InternalBuildArgs) /p:RestoreUsingNuGetTargets=false /p:NodeBuildParallelism=4
+            ./build.sh --ci --restore --build --pack --publish $(archflag) --configuration $(_BuildConfig) $(_InternalBuildArgs) /p:NodeBuildParallelism=4 /p:AssetManifestOS=$(assetManifestOS) /p:PlatformName=$(assetManifestPlatform)
           displayName: 'Build and package'
+
+        - template: /eng/common/templates/steps/publish-pipeline-artifacts.yml
+          parameters:
+            args:
+              displayName: Publish staged artifacts
+              targetPath: '$(Build.ArtifactStagingDirectory)/artifacts'
+              artifactName: '$(assetManifestOS)_$(assetManifestPlatform)_Artifacts'
+              continueOnError: true
 
       ############ WINDOWS BUILD ############
       - job: Build_Windows
@@ -153,5 +178,13 @@ stages:
             versionSpec: '3.12'
             addToPath: true
 
-        - powershell: eng\build.ps1 -ci -restore -build -pack $(archflag) -configuration $(_BuildConfig) $(_InternalBuildArgs) /p:RestoreUsingNuGetTargets=false
+        - powershell: eng\build.ps1 -ci -restore -build -pack -publish $(archflag) -configuration $(_BuildConfig) $(_InternalBuildArgs) /p:AssetManifestOS=$(assetManifestOS) /p:PlatformName=$(assetManifestPlatform)
           displayName: 'Build and package'
+
+        - template: /eng/common/templates/steps/publish-pipeline-artifacts.yml
+          parameters:
+            args:
+              displayName: Publish staged artifacts
+              targetPath: '$(Build.ArtifactStagingDirectory)/artifacts'
+              artifactName: '$(assetManifestOS)_$(assetManifestPlatform)_Artifacts'
+              continueOnError: true
